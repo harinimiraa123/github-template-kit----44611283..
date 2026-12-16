@@ -1,56 +1,74 @@
-# AI-55: App Review Feature-Request Miner
+# My AI Portfolio
+**Name:** Harinimiraa  
+**Course:** T.I.M.E. Generative AI Module  
+**Batch / Year:** 2024–2028 Batch | 3rd Year  
 
-## Project objective
-Upload app-store reviews, validate the CSV, classify each review with the Groq API as Bug, Feature Request, Praise, or Other, group actionable reviews into backlog items, and calculate verified counts with Pandas.
+---
 
-## Mandatory CSV columns
-- `review_id`
-- `app_version`
-- `stars` (1–5)
-- `review_date`
-- `review_text`
-- `device` (Android/iOS)
+## About Me
+I am Harinimiraa, a third-year B.E. CSE with Data Science student at Sathyabama Institute of Science and Technology.  
 
-The application checks that the CSV has at least 150 rows, all required columns, valid stars, valid dates, non-empty review text, unique review IDs, and valid device values.
+I am interested in Python, Data Science, Artificial Intelligence, and Generative AI. Through this course, I learned to use AI tools and build practical applications.
 
-## Setup
-1. Install Python 3.10 or newer.
-2. Open a terminal in this project folder.
-3. Create and activate a virtual environment (recommended).
-4. Install dependencies:
+---
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Skills I Learned
+* Python Programming
+* Generative AI and Large Language Models (LLMs)
+* Prompt Engineering
+* Streamlit Application Development
+* Data Analysis using Pandas
+* Data Visualization
+* Groq API Integration
+* AI-assisted Application Development
 
-5. Copy `.env.example` to `.env`.
-6. Add your own Groq API key to `.env`:
+---
 
-   ```text
-   GROQ_API_KEY=your_real_key
-   GROQ_MODEL=llama-3.3-70b-versatile
-   ```
+## My Work
+| Day | Folder | What is inside |
+| :--- | :--- | :--- |
+| 1 | `day1` | Hallucination log, tool comparison |
+| 2 | `1-prompt-templates` | 5 best prompts, before and after, score sheet |
+| 3–4 | `2-ai-coding` | Code written with AI, a bug I found and fixed |
+| 4 | `3-productivity` | Summary, email, slide outline |
+| 5 | `4-mini-project` | AI-55: App Review Feature-Request Miner project |
+| 5 | `5-reflection.md` | What AI did well, where it failed |
 
-7. Run the application:
+---
 
-   ```bash
-   streamlit run app.py
-   ```
+## Mini Project: AI-55: App Review Feature-Request Miner
 
-8. Upload `data/app_reviews.csv` to test the sample dataset.
+### Project Description
+**AI-55: App Review Feature-Request Miner** is a Python-based web application developed using Streamlit, Pandas, and Generative AI. The application enables users to upload app-store reviews, validate the dataset, classify each review using the Groq API into categories (Bug, Feature Request, Praise, or Other), group actionable reviews into backlog items, and compute verified request counts and analytics using Pandas.
 
-## Groq API key security
-- Never paste a real key into `app.py`.
-- Never commit `.env` or a real API key to GitHub.
-- For Streamlit Community Cloud, add `GROQ_API_KEY` under App Settings > Secrets.
-- The app removes common email and @username patterns before sending review text to Groq. Synthetic sample data is included; do not test with real personal or confidential reviews.
+### Objectives
+* Validate uploaded app-store review datasets against strict schema and quality checks.
+* Sanitize review text by removing personal identifiable information such as emails and `@username` patterns.
+* Classify reviews into Bug, Feature Request, Praise, or Other using the Groq API.
+* Group actionable reviews into normalized backlog titles with short user stories.
+* Calculate verified request counts, averages, filters, and version/device splits using Pandas.
+* Provide an interactive backlog display and downloadable CSV output[cite: 1].
 
-## Processing workflow
-CSV upload → CSV validation → username/email cleaning → Groq classification → grouping by normalized backlog title → Pandas verification of request counts using assigned review IDs → backlog display and CSV download.
+### Technologies Used
+* **Python** (3.10+)
+* **Streamlit**
+* **Pandas**
+* **Groq API** (`llama-3.3-70b-versatile`)
+* **Python-dotenv**
+* **CSV**[cite: 1]
 
-Groq is used only for review classification and generating short backlog titles/user stories. Pandas calculates all counts, averages, filters, and version/device splits.
+### Features
+* **CSV Upload & Validation:** Verifies that uploaded files contain at least 150 rows, all mandatory columns, valid star ratings (1–5), valid dates, non-empty review text, unique review IDs, and valid device values (`Android`/`iOS`)[cite: 1].
+* **PII Cleaning:** Automatically strips common email addresses and `@username` patterns before sending review text to the Groq API[cite: 1].
+* **AI Review Classification & Backlog Grouping:** Uses Groq LLMs to classify each review and generate normalized backlog titles and user stories[cite: 1].
+* **Pandas Analytics & Verification:** Independently verifies request counts using assigned review IDs and computes averages, filters, and splits across app versions and devices[cite: 1].
+* **CSV Export:** Allows users to view the structured backlog and download results as a CSV file[cite: 1].
 
-## Important limitations to document in your submission
-- The starter implementation groups reviews when the model returns the same backlog title. Similar requests may receive slightly different titles; manually inspect at least three clusters as required by the assignment.
-- Groq API model availability and rate limits can change. If the configured model is unavailable, choose a currently supported model in the sidebar or update `GROQ_MODEL`.
-- This is a beginner starter implementation. Complete the required 10-input test log, inspect three clusters manually, make exactly one prompt improvement, and record the re-test honestly before submission.
+### Processing Workflow
+`CSV Upload` → `CSV Validation` → `Username/Email Cleaning` → `Groq Classification` → `Grouping by Normalized Backlog Title` → `Pandas Verification of Request Counts` → `Backlog Display & CSV Download`[cite: 1]
+
+### How to Run the Project
+
+**Step 1: Set up a virtual environment and install dependencies**
+```bash
+pip install -r requirements.txt
